@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>窗下农园 · Window Garden</title>
+<link rel="stylesheet" href="garden.css">
+</head>
+<body>
+<div id="game-shell">
+  <header id="game-header">
+    <div class="title-block">
+      <h1>🪴 窗下农园 <span class="title-en">Window Garden</span></h1>
+      <p class="subtitle">窗外四季流转，窗下瓜果飘香</p>
+    </div>
+    <div class="header-stats">
+      <div class="stat"><span class="stat-label">叶币</span><span id="coins-value" class="stat-value">30</span></div>
+      <div class="stat"><span class="stat-label">堆肥</span><span id="compost-value" class="stat-value">1</span></div>
+      <div class="stat"><span class="stat-label">季节</span><span id="season-name" class="stat-value">春季</span></div>
+      <div class="stat"><span class="stat-label">日期</span><span id="day-value" class="stat-value">第 1 / 8 天</span></div>
+      <div class="stat"><span class="stat-label">天气</span><span id="weather-value" class="stat-value">☀ 晴</span></div>
+    </div>
+    <div class="header-actions">
+      <button id="end-day-btn" class="btn-primary">结束一天 ⏎</button>
+      <button id="reset-btn" class="btn-ghost">新游戏</button>
+    </div>
+  </header>
+
+  <main id="game-main">
+    <section id="garden-area">
+      <canvas id="garden-canvas" width="780" height="640"></canvas>
+      <p id="tool-hint" class="tool-hint">当前工具：浇水 — 水分补满，作物才能长</p>
+    </section>
+
+    <aside id="side-panel">
+      <section class="panel" id="calendar-panel">
+        <h2>📅 季节日历</h2>
+        <div id="season-calendar" class="calendar-grid"></div>
+        <div id="season-orders" class="orders"></div>
+      </section>
+
+      <section class="panel" id="seed-panel">
+        <h2>🌱 种子店 <span class="panel-note">点一行选中种子</span></h2>
+        <div class="seed-row" id="seed-radish">
+          <span class="seed-name">萝卜</span>
+          <span class="seed-info" id="seed-price-radish">3 叶币 / 2 天</span>
+          <span class="seed-count" id="seed-count-radish">×3</span>
+          <button class="btn-buy" id="buy-radish">+ 买</button>
+        </div>
+        <div class="seed-row" id="seed-pea">
+          <span class="seed-name">豌豆</span>
+          <span class="seed-info" id="seed-price-pea">4 叶币 / 3 天</span>
+          <span class="seed-count" id="seed-count-pea">×2</span>
+          <button class="btn-buy" id="buy-pea">+ 买</button>
+        </div>
+        <div class="seed-row" id="seed-strawberry">
+          <span class="seed-name">草莓</span>
+          <span class="seed-info" id="seed-price-strawberry">6 叶币 / 4 天</span>
+          <span class="seed-count" id="seed-count-strawberry">×1</span>
+          <button class="btn-buy" id="buy-strawberry">+ 买</button>
+        </div>
+        <div class="seed-row" id="seed-sunflower">
+          <span class="seed-name">向日葵</span>
+          <span class="seed-info" id="seed-price-sunflower">8 叶币 / 5 天</span>
+          <span class="seed-count" id="seed-count-sunflower">×1</span>
+          <button class="btn-buy" id="buy-sunflower">+ 买</button>
+        </div>
+      </section>
+
+      <section class="panel" id="harvest-panel">
+        <h2>🧺 收成库存</h2>
+        <div class="harvest-grid">
+          <div class="harvest-cell">萝卜 <span id="harvest-count-radish">×0</span></div>
+          <div class="harvest-cell">豌豆 <span id="harvest-count-pea">×0</span></div>
+          <div class="harvest-cell">草莓 <span id="harvest-count-strawberry">×0</span></div>
+          <div class="harvest-cell">向日葵 <span id="harvest-count-sunflower">×0</span></div>
+        </div>
+        <button id="sell-all-btn" class="btn-primary btn-wide">出售全部收成（+0 叶币）</button>
+      </section>
+
+      <section class="panel" id="tool-panel">
+        <h2>🧰 工具</h2>
+        <div class="tool-grid">
+          <button class="tool-btn" id="tool-plant">🌱 播种 <kbd>1</kbd></button>
+          <button class="tool-btn" id="tool-water">🚿 浇水 <kbd>2</kbd></button>
+          <button class="tool-btn" id="tool-harvest">🧺 收获 <kbd>3</kbd></button>
+          <button class="tool-btn" id="tool-compost">💩 堆肥 <kbd>4</kbd></button>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="game-footer">
+    <p id="garden-log">春天来了，在窗下的小花园里种点什么吧。</p>
+    <p class="keys-hint">方向键 / WASD 选苗床 · 空格用工具 · 1–4 换工具 · 回车结束一天 · 鼠标点苗床也行</p>
+  </footer>
+</div>
+<script src="garden-state.js"></script>
+<script src="garden-art.js"></script>
+<script src="garden-scene.js"></script>
+<script src="garden-controls.js"></script>
+</body>
+</html>

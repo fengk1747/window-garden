@@ -19,8 +19,8 @@ for (let r = 0; r < 3; r++) {
     });
   }
 }
-/** 园丁站的位置：左下角，挨着苗床。 */
-const GARDENER_POS = { x: 88, y: 560 };
+/** 园丁站的位置：左下角，挨着苗床（放大后往左下挪，免得挡住苗床）。 */
+const GARDENER_POS = { x: 64, y: 566 };
 
 /** 画整幅花园：天空、窗框、篱笆、苗床、作物、园丁。 */
 function drawGardenScene(ctx, state, selectedBed, animTime, wateringBed) {

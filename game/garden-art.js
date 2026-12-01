@@ -156,7 +156,7 @@ function drawMatureCrop(ctx, cropId, art, cx, groundY, s) {
 function drawGardener(ctx, x, y, s, tool) {
   ctx.save();
   ctx.translate(x, y);
-  ctx.scale(s, s);
+  ctx.scale(s * 1.3, s * 1.3);
   // 影子
   ctx.fillStyle = 'rgba(0,0,0,0.12)';
   ctx.beginPath();
@@ -207,8 +207,8 @@ function drawGardener(ctx, x, y, s, tool) {
   ctx.fill();
   ctx.fillStyle = '#c94f4f';
   ctx.fillRect(-10, -72, 20, 3);
-  // 浇水壶：提在右手边，壶嘴朝下
-  drawWateringCan(ctx, 30, -30, tool === 'water' ? 1.15 : 1);
+  // 浇水壶：提在右手边，壶嘴朝下，浇水工具时更大更显眼
+  drawWateringCan(ctx, 30, -30, tool === 'water' ? 1.5 : 1.25);
   ctx.restore();
 }
 
@@ -221,6 +221,9 @@ function drawWateringCan(ctx, x, y, scale) {
   ctx.beginPath();
   ctx.ellipse(0, 0, 13, 10, 0, 0, Math.PI * 2);
   ctx.fill();
+  ctx.strokeStyle = '#4e7a3d';
+  ctx.lineWidth = 2;
+  ctx.stroke();
   ctx.fillStyle = '#6a9a58';
   ctx.beginPath();
   ctx.ellipse(0, -8, 7, 4, 0, 0, Math.PI * 2);
